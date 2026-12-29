@@ -189,6 +189,7 @@ class UnlockTests(unittest.TestCase):
 const assert = require('assert'), fs = require('fs'), vm = require('vm');
 const data = new Map();
 const localStorage = { getItem: k => data.has(k) ? data.get(k) : null, setItem: (k, v) => data.set(k, String(v)) };
+const mock = require('./license_test_mock.js')({ cs_live_p107buyer: 'prod_VtvhnvxhBKp4to' });
 function page(path, files) {
   const elements = {};
   let loc = new URL('https://part107-prep-28h.pages.dev' + path);
@@ -200,9 +201,10 @@ function page(path, files) {
       events: {}, addEventListener(k, f){ this.events[k] = f; }, focus(){} };
     return elements[id];
   }
+  el('main').dataset = { store: 'part107-field-prep-v1', productName: 'Part 107 Pro' };
   const document = { getElementById: el, querySelector: s => el(s), querySelectorAll: () => [], body: el('body'), addEventListener(){} };
-  const context = { window: { location, localStorage, addEventListener(){}, navigator: { onLine: true }, fetch: () => { throw new Error('net'); } }, document, location, localStorage,
-    URL, URLSearchParams, console, history: { replaceState(_, __, u) { loc = new URL(u, loc); }, pushState(){} }, setTimeout, clearTimeout };
+  const context = { window: { location, localStorage, addEventListener(){}, navigator: { onLine: true }, fetch: mock.fetch }, document, location, localStorage,
+    URL, URLSearchParams, atob, TextDecoder, console, history: { replaceState(_, __, u) { loc = new URL(u, loc); }, pushState(){} }, setTimeout, clearTimeout };
   context.window.window = context.window;
   vm.createContext(context);
   for (const f of files) vm.runInContext(fs.readFileSync(f, 'utf8'), context, { filename: f });
@@ -214,18 +216,52 @@ const tick = () => new Promise(r => setTimeout(r, 20));
   const u = page('/unlock.html?session_id=cs_live_p107buyer', files);
   await tick();
   const lic = JSON.parse(data.get('part107-field-prep-v1')).license;
-  assert.equal(lic.key, 'cs_live_p107buyer');
+  assert.equal(lic.token, mock.token('prod_VtvhnvxhBKp4to'));
   assert.equal(lic.productId, 'prod_VtvhnvxhBKp4to');
   assert.equal(u.el('unlock-heading').textContent, 'Part 107 Pro is unlocked');
   const L = u.window.EPA_LICENSE, remote = { protocol: 'https:', hostname: 'part107-prep-28h.pages.dev' };
   assert(L.storedLicenseValid(lic, u.window.P107_CONFIG, remote));
   assert(!L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_x', productId: 'prod_VtvAaUCpAzSNlQ' }, u.window.P107_CONFIG, remote));
   data.delete('part107-field-prep-v1');
+  page('/unlock.html?session_id=cs_live_fake', files);
+  await tick();
+  assert.equal(data.has('part107-field-prep-v1'), false);
+  assert(!L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_p107buyer', productId: u.window.P107_CONFIG.stripe.productId }, u.window.P107_CONFIG, remote));
+
+  const restored = page('/unlock.html', files);
+  restored.el('restore-email').value = 'buyer@example.com';
+  restored.el('restore-last4').value = '4242';
+  await restored.el('email-restore-form').events.submit({ preventDefault(){} });
+  assert.equal(JSON.parse(data.get('part107-field-prep-v1')).license.token, lic.token);
+  mock.state.offline = true;
+  const offline = await L.checkLicense(lic, u.window.P107_CONFIG);
+  assert(offline.network && !offline.invalid);
+  assert(L.storedLicenseValid(lic, u.window.P107_CONFIG, remote));
+  mock.state.offline = false;
+
+  data.delete('part107-field-prep-v1');
   for (const suffix of ['?session_id=', '?session_id=cs_', '?session_id={CHECKOUT_SESSION_ID}']) {
     page('/unlock.html' + suffix, files);
     await tick();
     assert.equal(data.has('part107-field-prep-v1'), false, suffix);
   }
+  const legacy = key => ({ provider: 'stripe', key, productId: u.window.P107_CONFIG.stripe.productId, verifiedAt: Date.now() });
+  data.set('part107-field-prep-v1', JSON.stringify({ license: legacy('cs_live_fake') }));
+  assert(!L.storedLicenseValid(legacy('cs_live_fake'), u.window.P107_CONFIG, remote));
+  page('/unlock.html', files);
+  await tick();
+  assert.equal(JSON.parse(data.get('part107-field-prep-v1')).license, null);
+
+  data.set('part107-field-prep-v1', JSON.stringify({ license: legacy('cs_live_p107buyer') }));
+  mock.state.offline = true;
+  page('/unlock.html', files);
+  await tick();
+  assert.equal(JSON.parse(data.get('part107-field-prep-v1')).license.key, 'cs_live_p107buyer');
+  mock.state.offline = false;
+  const migrated = page('/unlock.html', files);
+  await tick();
+  assert.equal(JSON.parse(data.get('part107-field-prep-v1')).license.token, lic.token);
+  assert.equal(migrated.el('unlock-heading').textContent, 'Part 107 Pro is unlocked');
   console.log(JSON.stringify({ ok: true }));
 })().catch(e => { console.error(e); process.exit(1); });
 ''')
