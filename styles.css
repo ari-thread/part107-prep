@@ -268,7 +268,7 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 @media (min-width: 960px) {
   .top-inner { flex-wrap: nowrap; padding: 0 24px; min-height: 66px; gap: 20px; }
   .main-nav { order: 0; width: auto; margin-left: auto; }
-  .main-nav button { padding: 21px 10px; }
+  .main-nav button, .main-nav a { padding: 21px 10px; }
   .hero { grid-template-columns: 1.6fr .8fr; gap: 48px; padding: 38px 0 46px; }
   .meters { grid-template-columns: repeat(5, minmax(0,1fr)); }
   .meter-card:last-child { grid-column: auto; }
@@ -306,7 +306,7 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 
 @media (max-width: 480px) {
   .main-nav { justify-content: space-between; gap: 0; }
-  .main-nav button { flex: 0 0 auto; padding: 10px 3px; font-size: .78rem; }
+  .main-nav button, .main-nav a { flex: 0 0 auto; padding: 10px 3px; font-size: .78rem; }
   .review-count { min-width: 15px; padding: 0 3px; margin-left: 1px; }
 }
 
@@ -317,5 +317,7 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
 .guide td, .guide th { overflow-wrap: anywhere; }
 
 /* Links inside the main nav (cross-links between 608 and 609 prep) */
-.main-nav a { flex: 0 0 auto; color: var(--muted); padding: 10px 9px; font-size: .86rem; font-weight: 600; white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; }
+.main-nav a { display: flex; align-items: center; flex: 0 0 auto; color: var(--muted); padding: 10px 9px; font-size: .86rem; font-weight: 600; white-space: nowrap; text-decoration: none; border-bottom: 3px solid transparent; }
 .main-nav a:hover { color: var(--text); }
+@media (min-width: 960px) { .main-nav a { padding: 21px 10px; } }
+@media (max-width: 480px) { .main-nav a { padding: 10px 3px; font-size: .78rem; } }
