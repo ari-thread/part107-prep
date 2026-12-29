@@ -20,5 +20,5 @@ The UAG test has 60 questions, 2.0 hours allotted, and a passing score of 70, ac
 
 ## For AI agents
 
-- [Ari Refrigerant & Exam Data API](https://api.608fieldprep.com): Pay-per-call x402 API (USDC on Base). Refrigerant pressure-temperature lookups ($0.005/call) and practice questions for EPA 608, EPA 609, and FAA Part 107 ($0.05/question, up to 10 per call). Free sample endpoints; see https://api.608fieldprep.com/llms.txt.
+- [Part 107 questions API for agents](https://api.608fieldprep.com/v1/part107/questions): Pay-per-call x402 API (USDC on Base) serving these FAA Part 107 practice questions at $0.05 per question, up to 10 per call. A free sample is at https://api.608fieldprep.com/v1/part107/questions/sample.
 
