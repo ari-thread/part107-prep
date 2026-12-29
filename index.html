@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FAA Part 107 Practice Test &amp; Study Guide | Part 107 Field Prep</title>
+  <meta name="description" content="Free FAA Part 107 practice for the Remote Pilot (UAG) knowledge test. Free questions with explanations, a printable cheat sheet, and study guides on airspace, METARs, Remote ID, and recurrent training.">
+  <meta name="theme-color" content="#101214">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FAA Part 107 Practice Test &amp; Study Guide">
+  <meta property="og:description" content="Free FAA Part 107 practice questions, cheat sheet, and study guides for the Remote Pilot knowledge test.">
+  <meta property="og:site_name" content="Part 107 Field Prep">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Part 107 Field Prep","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Practice for the FAA Part 107 Remote Pilot (Unmanned Aircraft General - Small) knowledge test.","url":"https://part107-prep-28h.pages.dev/","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"15","priceCurrency":"USD","name":"Part 107 Field Prep Pro"}]}
+  </script>
+  <link rel="canonical" href="https://part107-prep-28h.pages.dev/"><meta property="og:url" content="https://part107-prep-28h.pages.dev/">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#home" data-nav="home" aria-label="Part 107 Field Prep home"><span class="brand-mark">107</span><span>FIELD PREP</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button data-nav="home">Dashboard</button>
+        <button data-nav="practice">Practice</button>
+        <button data-nav="exam">Exams</button>
+        <button data-nav="review">Review <span class="review-count" hidden></span></button>
+        <button data-nav="weak">Weak areas</button>
+        <button data-nav="reference">Cheat sheet</button>
+        <a href="./part-107-study-guide.html">Study guide</a>
+      </nav>
+      <a id="pro-button" class="btn primary small" href="#" data-action="unlock">Unlock Pro · $15</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><p>This study app requires JavaScript. Enable JavaScript to take practice tests. You can still read the <a href="./part-107-study-guide.html">Part 107 study guide</a> and take the <a href="./part-107-practice-test.html">free practice test</a>.</p></noscript>
+  </main>
+  <footer class="footer">
+    <div>
+      <strong>PART 107 FIELD PREP</strong>
+      <p>Independent study material. Not affiliated with or endorsed by the Federal Aviation Administration. Passing a practice test does not grant a certificate.</p>
+    </div>
+    <nav aria-label="Study guides">
+      <a href="./unlock.html">Restore Part 107 Pro purchase</a>
+      <a href="./part-107-practice-test.html">Free Part 107 practice test with answers</a>
+      <a href="./part-107-study-guide.html">Part 107 study guide</a>
+      <a href="./part-107-airspace.html">Part 107 airspace guide</a>
+      <a href="./metar-taf-decoder-guide.html">METAR and TAF decoder guide</a>
+      <a href="./remote-id-rules.html">Remote ID rules</a>
+      <a href="./part-107-recurrent-training.html">Part 107 recurrent training</a>
+      <a href="./sources.html">Sources</a>
+      <a href="https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot" rel="noopener noreferrer" target="_blank">FAA remote pilot certification ↗</a>
+    </nav>
+  </footer>
+  <dialog id="unlock" aria-labelledby="unlock-title">
+    <button class="dialog-close" data-action="close-unlock" aria-label="Close">×</button>
+    <div id="unlock-body"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script>
+  <script src="./questions.js"></script>
+  <script src="./reference.js"></script>
+  <script src="./core.js"></script>
+  <script src="./license.js"></script>
+  <script src="./app.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(function () {});</script>
+</body>
+</html>

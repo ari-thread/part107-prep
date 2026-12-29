@@ -1,0 +1,50 @@
+/* Refrigerant PT charts, calculators, and cheat sheet pages */
+.pt-table td, .pt-table th { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); padding: 7px 12px; white-space: nowrap; }
+.pt-table thead th { text-align: right; }
+.pt-table tbody th { color: var(--text); font-weight: 700; }
+.pt-table tr.hi td, .pt-table tr.hi th { background: #23231c; }
+.pt-table .vac { color: var(--blue); font-size: .78rem; font-family: var(--sans); }
+.chart-links { columns: 2; list-style: none; padding-left: 0 !important; }
+.chart-links li { margin: 6px 0; }
+.promo-soft { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--panel); padding: 12px 15px; margin-top: 28px; border-radius: 3px; }
+.promo-soft p { margin: 0; color: var(--muted); font-size: .93rem; }
+.calc { border: 1px solid var(--line); background: var(--panel); padding: 16px; border-radius: 3px; margin: 16px 0; }
+.calc-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.calc label { display: flex; flex-direction: column; gap: 5px; font-size: .9rem; font-weight: 650; }
+.calc input, .calc select { width: 100%; }
+.calc-result { margin: 12px 0; }
+.calc-out { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.calc-out > div { border: 1px solid var(--line); background: var(--panel); padding: 12px 14px; border-radius: 3px; display: flex; flex-direction: column; gap: 4px; }
+.calc-out strong { font: 700 1.35rem/1.1 var(--mono); }
+.calc-out .big { border-top: 4px solid var(--accent); }
+.calc-out .big strong { font-size: 1.9rem; }
+.calc-good { color: var(--good); font-weight: 700; }
+.calc-bad { color: var(--bad); font-weight: 700; }
+@media (min-width: 640px) { .calc-grid { grid-template-columns: 1fr 1fr; } .calc-out { grid-template-columns: repeat(3, 1fr); } .chart-links { columns: 3; } }
+@media print { .promo-soft { display: none; } }
+/* Keep numeric tables as real tables on phones; they scroll sideways inside .table-wrap */
+@media (max-width: 640px) {
+  table.keep-table { display: table; }
+  table.keep-table thead { display: table-header-group; }
+  table.keep-table tbody { display: table-row-group; }
+  table.keep-table tr { display: table-row; padding: 0; border-top: 0; }
+  table.keep-table th, table.keep-table td { display: table-cell; }
+  table.keep-table td { border-top: 1px solid var(--line); padding: 7px 10px; }
+  table.keep-table th { padding: 7px 10px; }
+  table.idx-table td, table.idx-table th { white-space: nowrap; }
+  table.glance th, table.glance td { display: table-cell; border-top: 1px solid var(--line); }
+  table.glance tr { display: table-row; padding: 0; border-top: 0; }
+  table.glance tbody { display: table-row-group; }
+  table.glance { display: table; }
+}
+@media (max-width: 640px) {
+  table.keep-table caption, table.glance caption { display: table-caption; }
+  table.keep-table { font-size: .84rem; }
+  table.keep-table td, table.keep-table th { padding: 6px 6px; }
+  .pt-table .vac { display: block; font-size: .7rem; }
+}
+@media (max-width: 420px) {
+  table.pt-table { font-size: .8rem; }
+  table.pt-table td, table.pt-table th { padding: 6px 4px; }
+  table.pt-table thead th { white-space: normal; }
+}

@@ -1,0 +1,5 @@
+{
+  "siteOrigin": "https://part107-prep-28h.pages.dev",
+  "siteName": "Part 107 Field Prep",
+  "note": "Single source of the site origin. After changing it, run: python3 set_site_url.py"
+}

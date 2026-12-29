@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://part107-prep-28h.pages.dev/sitemap.xml

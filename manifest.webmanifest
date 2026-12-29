@@ -1,0 +1,10 @@
+{
+  "name": "Part 107 Field Prep — FAA Remote Pilot",
+  "short_name": "Part 107 Prep",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101214",
+  "theme_color": "#101214",
+  "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

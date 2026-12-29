@@ -1,0 +1,19 @@
+# Part 107 Field Prep
+
+> Part 107 Field Prep is an independent study site for the FAA Part 107 Remote Pilot certificate knowledge test (Unmanned Aircraft General – Small, UAG). It offers free practice questions and study guides, plus an optional one-time Pro unlock.
+
+The UAG test has 60 questions, 2.0 hours allotted, and a passing score of 70, according to the FAA Airman Knowledge Testing Matrix. Practice questions are original study material. This site is not affiliated with or endorsed by the FAA and does not issue certificates.
+
+## Study app
+
+- [Part 107 Field Prep app](https://part107-prep-28h.pages.dev/): Free diagnostic, free practice questions across every topic area, and a printable cheat sheet. Part 107 Field Prep Pro ($15 one-time) unlocks the full question bank, timed 60-question practice exams, missed-question review, and weak-area review.
+
+## Free study pages
+
+- [Free Part 107 practice test with answers](https://part107-prep-28h.pages.dev/part-107-practice-test): Original Part 107 practice questions with explained, sourced answers.
+- [Part 107 study guide](https://part107-prep-28h.pages.dev/part-107-study-guide): Test format, eligibility, operating limits, night operations, operations over people, Remote ID, and a study plan.
+- [Part 107 airspace and sectional charts](https://part107-prep-28h.pages.dev/part-107-airspace): Airspace classes, chart symbols, special use airspace, LAANC, and chart-reading steps.
+- [METAR and TAF decoder guide](https://part107-prep-28h.pages.dev/metar-taf-decoder-guide): How to decode aviation weather reports and forecasts.
+- [Remote ID rules](https://part107-prep-28h.pages.dev/remote-id-rules): Standard Remote ID, broadcast modules, and FAA-recognized identification areas.
+- [Part 107 recurrent training](https://part107-prep-28h.pages.dev/part-107-recurrent-training): The 24-calendar-month recency rule and the FAA online recurrent courses.
+- [Sources](https://part107-prep-28h.pages.dev/sources): FAA and federal sources used on this site.
