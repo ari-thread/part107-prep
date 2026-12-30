@@ -1,0 +1,82 @@
+/* Study pages added in the December 2026 SEO pass: reviewed line, quizzes, tools, printable sheet, page index. */
+.reviewed { color: var(--muted); font-size: .86rem; margin: 4px 0 12px; }
+.reviewed a { color: var(--muted); }
+.guide .citation { color: var(--muted); font-size: .88rem; }
+.q-src { font-style: italic; }
+.quiz-hint { color: var(--muted); font-size: .92rem; }
+.guide .practice-q fieldset { border: 0; padding: 0; margin: 0; }
+.guide .practice-q legend { padding: 0; margin-bottom: 6px; }
+.guide .practice-q ol.choices { list-style: upper-alpha; padding-left: 26px; }
+.guide .practice-q ol.choices li { margin: 4px 0; }
+.guide .practice-q ol.choices label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; padding: 4px 0; }
+.guide .practice-q ol.choices input { margin-top: 6px; flex: none; accent-color: var(--accent); }
+.quiz-feedback { margin: 10px 0 0; font-weight: 650; }
+.quiz-feedback:empty { display: none; }
+.quiz-feedback.is-correct { color: var(--good); }
+.quiz-feedback.is-wrong { color: var(--bad); }
+.quiz-score { color: var(--muted); font-weight: 650; }
+.example { border-left: 4px solid var(--accent); background: var(--panel); padding: 10px 16px; margin: 14px 0; border-radius: 0 3px 3px 0; }
+.example p:first-child { margin-top: 0; }
+.example p:last-child { margin-bottom: 0; }
+.callout { border: 1px solid var(--line); background: var(--panel); padding: 12px 16px; border-radius: 3px; }
+.more-pages { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 8px; }
+.more-grid { display: grid; gap: 4px 24px; }
+.more-grid h3 { font-size: .95rem; margin: 12px 0 4px; color: var(--muted); }
+.more-grid ul { list-style: none; padding-left: 0 !important; margin: 0; }
+.more-grid li { margin: 4px 0; }
+.more-grid li[aria-current] { color: var(--muted); }
+@media (min-width: 640px) { .more-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Tools */
+.tool { border: 1px solid var(--line); background: var(--panel); padding: 16px; border-radius: 4px; margin: 18px 0; }
+.tool label { display: block; font-weight: 650; margin-bottom: 6px; }
+.tool textarea, .tool input[type=text], .tool input[type=number], .tool select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid #4a5259; border-radius: 3px; padding: 9px 10px; }
+.tool textarea { font-family: var(--mono); min-height: 92px; resize: vertical; }
+.tool .tool-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.tool .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tool .samples button { background: transparent; border: 1px dashed #5a636b; color: var(--text); border-radius: 3px; padding: 5px 9px; font-size: .85rem; }
+.tool-grid { display: grid; gap: 12px; }
+@media (min-width: 640px) { .tool-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } .tool-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+.decode-out { margin-top: 14px; }
+.decode-out table td:first-child { font-family: var(--mono); white-space: nowrap; }
+.decode-out h3 { margin: 16px 0 6px; }
+.decode-summary { border-left: 4px solid var(--blue); padding: 6px 14px; background: var(--panel-2); margin: 10px 0; }
+.result-cards { display: grid; gap: 10px; margin-top: 14px; }
+@media (min-width: 640px) { .result-cards { grid-template-columns: repeat(3, 1fr); } }
+.result-cards div { border: 1px solid var(--line); background: var(--panel-2); padding: 10px 12px; border-radius: 3px; }
+.result-cards span { display: block; color: var(--muted); font-size: .82rem; }
+.result-cards strong { font: 700 1.4rem/1.2 var(--mono); }
+.embed-box textarea { min-height: 70px; font-size: .82rem; }
+body.embed { background: var(--panel); }
+body.embed main { padding: 12px; max-width: none; }
+body.embed .tool { margin: 0; border: 0; padding: 0; }
+.embed-credit { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+
+/* Printable study sheet */
+.sheet h2 { font-size: 1.05rem; margin: 18px 0 6px; border-bottom: 2px solid var(--accent); padding-bottom: 3px; }
+.sheet .sheet-grid { display: grid; gap: 0 22px; }
+@media (min-width: 760px) { .sheet .sheet-grid { grid-template-columns: 1fr 1fr; } }
+.sheet table { font-size: .86rem; }
+.sheet section { margin-top: 8px; }
+.print-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+@media print {
+  .guide.sheet { font-size: 8.6pt; }
+  .sheet h1 { font-size: 15pt; margin: 0 0 4px; }
+  .sheet h2 { font-size: 10pt; margin: 8px 0 3px; border-bottom: 1px solid #000; }
+  .sheet .sheet-grid { grid-template-columns: 1fr 1fr; }
+  .sheet table { font-size: 8pt; }
+  .sheet .lede, .sheet .reviewed { font-size: 8pt; }
+  .more-pages, .print-actions, .quiz-feedback, .quiz-score { display: none !important; }
+  .example, .callout, .tool { background: #fff; border-color: #999; }
+  a { color: #000; }
+}
+@page { margin: 0.5in; }
+@media print {
+  .guide.sheet { font-size: 7.6pt; line-height: 1.25; }
+  .sheet h2 { font-size: 9pt; margin: 5px 0 2px; }
+  .sheet table { font-size: 7.4pt; }
+  .sheet th, .sheet td { padding: 2px 4px; }
+  .sheet p { margin: 3px 0; }
+  .sheet .table-wrap { margin: 3px 0; }
+  .sheet section { margin-top: 3px; break-inside: avoid; }
+}

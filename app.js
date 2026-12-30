@@ -156,7 +156,7 @@
         modeCard("exam", isPro() ? "PRO" : "PRO · LOCKED", "Timed practice exam", "A " + CFG.examQuestions + "-question timed exam drawn from the full bank. Flag questions and change answers before submitting.", "Set up exam", 'data-nav="exam"') +
         modeCard("review", reviewIds.length ? due + " DUE" : "SPACED REVIEW", "Missed-question review", "Every missed question returns here. Answer it correctly in two review sessions to clear it.", reviewIds.length ? "Review " + reviewIds.length + " missed" : "Open review queue", 'data-nav="review"') +
         modeCard("weak", isPro() ? "PRO" : "PRO · LOCKED", "Weak-area review", "Ranks the topic areas by your latest accuracy and builds a practice set focused on your weakest areas.", "Find weak areas", 'data-nav="weak"') +
-        modeCard("reference", "FREE · PRINTABLE", "Quick-reference cheat sheet", "Equipment standards, fittings, purity limits, sales rules, and recordkeeping on one printable reference.", "View reference", 'data-nav="reference"') +
+        modeCard("reference", "FREE · PRINTABLE", "Quick-reference cheat sheet", "Operating limits, airspace chart symbols, METAR and TAF codes, night rules, and hazardous attitudes on one printable reference.", "View reference", 'data-nav="reference"') +
       '</div></section>' +
 
       (history.length ? '<section class="section"><div class="section-head"><div><p class="kicker">03 / HISTORY</p><h2>Recent sessions</h2></div></div><div class="history">' +

@@ -11,4 +11,10 @@ private = {"license_test_mock.js"}  # test helper added by the verified-license 
 names = [n for n in tracked if "/" not in n and pathlib.Path(n).suffix in public and n not in private]
 for n in names:
     shutil.copy2(root / n, out / n)
-print(f"{len(names)} files in deploy/")
+# Embeddable tool pages live in embed/ (tracked files only).
+embed = [n for n in tracked if n.startswith("embed/") and pathlib.Path(n).suffix == ".html"]
+if embed:
+    (out / "embed").mkdir()
+    for n in embed:
+        shutil.copy2(root / n, out / n)
+print(f"{len(names) + len(embed)} files in deploy/")

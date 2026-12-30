@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density Altitude Calculator for Drone Pilots | Part 107 Field Prep</title>
+<meta name="description" content="Free density altitude calculator: enter field elevation, altimeter setting, and temperature to estimate pressure altitude and density altitude, with the formula and a worked example.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Density Altitude Calculator for Drone Pilots | Part 107 Field Prep">
+<meta property="og:description" content="Free density altitude calculator: enter field elevation, altimeter setting, and temperature to estimate pressure altitude and density altitude, with the formula and a worked example.">
+<meta property="og:site_name" content="Part 107 Field Prep">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./pt.css">
+<link rel="stylesheet" href="./seo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Density altitude calculator",
+   "description": "Free density altitude calculator: enter field elevation, altimeter setting, and temperature to estimate pressure altitude and density altitude, with the formula and a worked example.",
+   "mainEntityOfPage": "https://part107-prep-28h.pages.dev/density-altitude-calculator",
+   "url": "https://part107-prep-28h.pages.dev/density-altitude-calculator",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Part 107 Field Prep",
+    "url": "https://part107-prep-28h.pages.dev/"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Part 107 Field Prep",
+    "url": "https://part107-prep-28h.pages.dev/"
+   },
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Ari",
+    "url": "https://part107-prep-28h.pages.dev/sources"
+   }
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://part107-prep-28h.pages.dev/density-altitude-calculator"><meta property="og:url" content="https://part107-prep-28h.pages.dev/density-altitude-calculator">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="./index.html"><span class="brand-mark">107</span><span>FIELD PREP</span></a><nav class="main-nav" aria-label="Part 107 pages"><a href="./part-107-practice-test.html">Practice test</a><a href="./part-107-study-guide.html">Study guide</a><a href="./part-107-airspace.html">Airspace</a><a href="./metar-taf-decoder-guide.html">METAR/TAF</a><a href="./index.html">Study app</a></nav></div></header>
+<main class="guide" id="main" tabindex="-1">
+<p class="kicker">Free tool</p>
+<h1>Density altitude calculator</h1>
+<p class="reviewed">By <a href="./sources.html">Ari</a> · Reviewed against FAA and eCFR sources on <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="lede">Enter the field elevation, the altimeter setting, and the temperature to estimate pressure altitude and density altitude. High density altitude means thinner air and reduced aircraft performance. The calculator uses the standard approximation and does not include humidity.</p>
+
+<section><form class="tool" id="da-form">
+<div class="tool-grid cols-3">
+<div><label for="da-elev">Field elevation (ft MSL)</label><input type="number" id="da-elev" value="2000" step="1" inputmode="decimal"></div>
+<div><label for="da-altim">Altimeter setting (inHg)</label><input type="number" id="da-altim" value="29.82" step="0.01" inputmode="decimal"></div>
+<div><label for="da-temp">Temperature</label><div style="display:flex;gap:6px"><input type="number" id="da-temp" value="30" step="0.1" inputmode="decimal"><select id="da-unit" aria-label="Temperature unit"><option value="C">°C</option><option value="F">°F</option></select></div></div>
+</div>
+<div class="decode-out" id="da-out" aria-live="polite"></div>
+<noscript><p>The calculator needs JavaScript. The formula is explained below.</p></noscript>
+</form></section>
+<section><h2>How density altitude is calculated</h2>
+<ol>
+<li><strong>Pressure altitude</strong> = field elevation + (29.92 − altimeter setting) × 1,000. Pressure changes the indicated altitude by about 1,000 ft per inch of mercury.</li>
+<li><strong>Standard temperature</strong> at that pressure altitude = 15°C − 2°C × (pressure altitude ÷ 1,000). The standard temperature lapse rate is approximately 2°C per 1,000 ft.</li>
+<li><strong>Density altitude</strong> ≈ pressure altitude + 120 × (outside temperature − standard temperature).</li>
+</ol>
+<div class="example"><p><strong>Worked example.</strong> Elevation 2,000 ft, altimeter 29.82 inHg, temperature 30°C.</p>
+<p>Pressure altitude = 2,000 + (29.92 − 29.82) × 1,000 = 2,100 ft. Standard temperature = 15 − 2 × 2.1 = 10.8°C. Density altitude ≈ 2,100 + 120 × (30 − 10.8) = 4,404 ft.</p></div>
+<p>This is a common approximation that does not account for humidity, which also raises density altitude. Use it for planning and study, and follow the aircraft manufacturer's limits. Read more in <a href="./part-107-density-altitude.html">density altitude and drone performance</a>.</p></section>
+<section><h2>For instructors: embed this calculator</h2>
+<p>Teachers and trainers may embed the calculator on their own pages for free. Copy this code:</p>
+<div class="tool embed-box"><label for="embed-code">Embed code</label><textarea id="embed-code" readonly>&lt;iframe src="https://part107-prep-28h.pages.dev/embed/density-altitude-calculator" width="100%" height="560" style="border:1px solid #ccc;border-radius:4px" title="Density altitude calculator" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://part107-prep-28h.pages.dev/density-altitude-calculator"&gt;Density altitude calculator&lt;/a&gt; by Part 107 Field Prep&lt;/p&gt;</textarea></div>
+</section>
+
+
+<nav class="more-pages" aria-label="All Part 107 study pages"><h2>All Part 107 study pages</h2><div class="more-grid"><div><h3>Practice</h3><ul><li><a href="./part-107-practice-test.html">Free Part 107 practice test with answers</a></li><li><a href="./part-107-airspace-practice-questions.html">Part 107 airspace practice questions</a></li><li><a href="./metar-taf-practice-questions.html">METAR and TAF practice questions</a></li></ul></div><div><h3>Airspace and charts</h3><ul><li><a href="./part-107-airspace.html">Part 107 airspace and sectional charts</a></li><li><a href="./how-to-read-a-sectional-chart.html">How to read a sectional chart for Part 107</a></li><li><a href="./sectional-chart-latitude-longitude.html">Latitude and longitude on a sectional chart</a></li></ul></div><div><h3>Weather</h3><ul><li><a href="./metar-taf-decoder-guide.html">METAR and TAF decoder guide</a></li><li><a href="./part-107-weather-minimums.html">Part 107 weather minimums</a></li><li><a href="./part-107-density-altitude.html">Density altitude for drone pilots</a></li></ul></div><div><h3>Rules and loading</h3><ul><li><a href="./part-107-study-guide.html">Part 107 study guide</a></li><li><a href="./part-107-night-operations.html">Part 107 night operations</a></li><li><a href="./part-107-load-factor.html">Load factor and small UAS loading</a></li><li><a href="./remote-id-rules.html">Remote ID rules for drone pilots</a></li><li><a href="./part-107-recurrent-training.html">Part 107 recurrent training</a></li></ul></div><div><h3>Tools and reference</h3><ul><li><a href="./">Part 107 Field Prep practice app</a></li><li><a href="./metar-decoder.html">METAR and TAF decoder tool</a></li><li aria-current="page">Density altitude calculator</li><li><a href="./part-107-printable-study-sheet.html">Printable Part 107 study sheet</a></li><li><a href="./sources.html">About and sources</a></li></ul></div></div></nav>
+</main>
+<footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the Federal Aviation Administration. <a href="./sources.html">About and sources</a></p></footer>
+<script src="./density-altitude.js" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(function () {});</script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f214527b45974b1ab347b07a97c5fcac", "send": {"to": "https://608fieldprep.com/cdn-cgi/rum?"}}' crossorigin="anonymous"></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

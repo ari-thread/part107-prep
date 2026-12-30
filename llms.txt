@@ -16,7 +16,18 @@ The UAG test has 60 questions, 2.0 hours allotted, and a passing score of 70, ac
 - [METAR and TAF decoder guide](https://part107-prep-28h.pages.dev/metar-taf-decoder-guide): How to decode aviation weather reports and forecasts.
 - [Remote ID rules](https://part107-prep-28h.pages.dev/remote-id-rules): Standard Remote ID, broadcast modules, and FAA-recognized identification areas.
 - [Part 107 recurrent training](https://part107-prep-28h.pages.dev/part-107-recurrent-training): The 24-calendar-month recency rule and the FAA online recurrent courses.
-- [Sources](https://part107-prep-28h.pages.dev/sources): FAA and federal sources used on this site.
+- [About and sources](https://part107-prep-28h.pages.dev/sources): FAA and federal sources used on this site.
+- [Part 107 airspace practice questions](https://part107-prep-28h.pages.dev/part-107-airspace-practice-questions)
+- [How to read a sectional chart for Part 107](https://part107-prep-28h.pages.dev/how-to-read-a-sectional-chart)
+- [Latitude and longitude on a sectional chart](https://part107-prep-28h.pages.dev/sectional-chart-latitude-longitude)
+- [METAR and TAF practice questions](https://part107-prep-28h.pages.dev/metar-taf-practice-questions)
+- [METAR and TAF decoder tool](https://part107-prep-28h.pages.dev/metar-decoder)
+- [Part 107 weather minimums](https://part107-prep-28h.pages.dev/part-107-weather-minimums)
+- [Density altitude for drone pilots](https://part107-prep-28h.pages.dev/part-107-density-altitude)
+- [Density altitude calculator](https://part107-prep-28h.pages.dev/density-altitude-calculator)
+- [Load factor and small UAS loading](https://part107-prep-28h.pages.dev/part-107-load-factor)
+- [Part 107 night operations](https://part107-prep-28h.pages.dev/part-107-night-operations)
+- [Printable Part 107 study sheet](https://part107-prep-28h.pages.dev/part-107-printable-study-sheet)
 
 ## For AI agents
 

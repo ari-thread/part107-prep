@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density Altitude for Part 107: Drone Performance | Part 107 Field Prep</title>
+<meta name="description" content="Density altitude explained for Part 107 drone pilots: what it is, why heat, elevation, low pressure, and humidity raise it, how it reduces performance, and worked pressure and density altitude calculations.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Density Altitude for Part 107: Drone Performance | Part 107 Field Prep">
+<meta property="og:description" content="Density altitude explained for Part 107 drone pilots: what it is, why heat, elevation, low pressure, and humidity raise it, how it reduces performance, and worked pressure and density altitude calculations.">
+<meta property="og:site_name" content="Part 107 Field Prep">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./pt.css">
+<link rel="stylesheet" href="./seo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Density altitude and drone performance",
+   "name": "Density altitude and drone performance",
+   "description": "Density altitude explained for Part 107 drone pilots: what it is, why heat, elevation, low pressure, and humidity raise it, how it reduces performance, and worked pressure and density altitude calculations.",
+   "mainEntityOfPage": "https://part107-prep-28h.pages.dev/part-107-density-altitude",
+   "url": "https://part107-prep-28h.pages.dev/part-107-density-altitude",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Person",
+    "name": "Ari",
+    "url": "https://part107-prep-28h.pages.dev/sources"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Part 107 Field Prep",
+    "url": "https://part107-prep-28h.pages.dev/"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Part 107 Field Prep",
+    "url": "https://part107-prep-28h.pages.dev/"
+   }
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://part107-prep-28h.pages.dev/part-107-density-altitude"><meta property="og:url" content="https://part107-prep-28h.pages.dev/part-107-density-altitude">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="./index.html"><span class="brand-mark">107</span><span>FIELD PREP</span></a><nav class="main-nav" aria-label="Part 107 pages"><a href="./part-107-practice-test.html">Practice test</a><a href="./part-107-study-guide.html">Study guide</a><a href="./part-107-airspace.html">Airspace</a><a href="./metar-taf-decoder-guide.html">METAR/TAF</a><a href="./index.html">Study app</a></nav></div></header>
+<main class="guide" id="main" tabindex="-1">
+<p class="kicker">Density altitude</p>
+<h1>Density altitude and drone performance</h1>
+<p class="reviewed">By <a href="./sources.html">Ari</a> · Reviewed against FAA and eCFR sources on <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="lede">Density altitude is the altitude in the standard atmosphere that matches the current air density. High density altitude means thinner air and lower performance. It is caused by high elevations, low atmospheric pressure, high temperatures, high humidity, or a combination of these. You can estimate it with the <a href="./density-altitude-calculator.html">density altitude calculator</a>.</p>
+
+<section><h2>What changes air density</h2>
+<p>The FAA Remote Pilot Study Guide explains three effects:</p>
+<ul>
+<li><strong>Pressure:</strong> density is directly proportional to pressure (at a constant temperature). Lower pressure means lower density.</li>
+<li><strong>Temperature:</strong> density varies inversely with temperature (at a constant pressure). Warmer air is less dense.</li>
+<li><strong>Humidity:</strong> water vapor is lighter than air, so moist air is lighter than dry air.</li>
+</ul>
+<p>In the atmosphere, both temperature and pressure decrease with altitude. The fairly rapid drop in pressure usually has the dominant effect, so density generally decreases with altitude.</p></section>
+
+<section><h2>Pressure altitude and density altitude</h2>
+<p>The Pilot's Handbook of Aeronautical Knowledge says density altitude is determined by first finding pressure altitude, and then correcting this altitude for nonstandard temperature variations. Pressure altitude is the altitude shown when the altimeter is set to 29.92 inHg. A common rule of thumb is that pressure altitude changes by about 1,000 ft for each 1 inch of mercury away from 29.92.</p>
+<div class="example"><p><strong>Worked example: pressure altitude.</strong> A launch site is at 2,000 ft elevation, and the METAR altimeter setting is A2982 (29.82 inHg).</p>
+<p><em>Answer:</em> 29.92 − 29.82 = 0.10 inHg below standard, so pressure altitude is about 2,000 + 100 = 2,100 ft.</p></div>
+<div class="example"><p><strong>Worked example: density altitude.</strong> At that site the temperature is 30°C.</p>
+<p><em>Answer:</em> Standard temperature falls about 2°C per 1,000 ft from 15°C at sea level, so at 2,100 ft it is about 15 − 4.2 = 10.8°C. The air is 30 − 10.8 = 19.2°C warmer than standard. A common approximation adds about 120 ft of density altitude for each 1°C above standard: 19.2 × 120 ≈ 2,300 ft. Density altitude ≈ 2,100 + 2,300 = 4,400 ft. The aircraft performs roughly as it would at 4,400 ft in the standard atmosphere. This approximation does not include humidity.</p></div>
+<p>Try your own numbers in the <a href="./density-altitude-calculator.html">density altitude calculator</a>.</p></section>
+
+<section><h2>Why it matters for small drones</h2>
+<p>In thin air, propellers produce less thrust for the same speed, so a multirotor has less performance margin for climbing, stopping, or carrying a payload. High density altitude is most likely on hot summer afternoons at high-elevation sites. Combining high density altitude with extra weight makes the effect worse; see <a href="./part-107-load-factor.html">load factor and loading</a>.</p></section>
+<section class="quiz"><h2>Density altitude practice questions</h2><p class="quiz-hint no-print">Pick an answer to check it right away, or open “Show answer” to read the explanation and its source.</p>
+<div class="practice-q" data-answer="3"><fieldset><legend><strong>1. Which conditions produce high density altitude?</strong></legend><ol class="choices"><li><label><input type="radio" name="qq1" value="0"> <span>Low elevations, high pressure, low temperatures, and low humidity</span></label></li><li><label><input type="radio" name="qq1" value="1"> <span>High pressure and low temperature</span></label></li><li><label><input type="radio" name="qq1" value="2"> <span>Low humidity and cold air</span></label></li><li><label><input type="radio" name="qq1" value="3"> <span>High elevations, low atmospheric pressure, high temperatures, and high humidity</span></label></li></ol></fieldset>
+<details><summary>Show answer</summary><p><b>Answer: D. High elevations, low atmospheric pressure, high temperatures, and high humidity</b></p><p>High elevations, low atmospheric pressure, high temperatures, high humidity, or a combination of these result in high density altitude. The opposite conditions produce low density altitude.</p><p class="citation">Remote Pilot Study Guide FAA-G-8082-22, ch. 3b <span class="q-src">From the free practice set (WX-022).</span></p></details><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="practice-q" data-answer="1"><fieldset><legend><strong>2. What is density altitude?</strong></legend><ol class="choices"><li><label><input type="radio" name="qq2" value="0"> <span>The height of the aircraft above the ground</span></label></li><li><label><input type="radio" name="qq2" value="1"> <span>The altitude in the standard atmosphere corresponding to a particular value of air density</span></label></li><li><label><input type="radio" name="qq2" value="2"> <span>The altitude shown on the altimeter when set to 29.92</span></label></li><li><label><input type="radio" name="qq2" value="3"> <span>The elevation of the launch site</span></label></li></ol></fieldset>
+<details><summary>Show answer</summary><p><b>Answer: B. The altitude in the standard atmosphere corresponding to a particular value of air density</b></p><p>Density altitude is the altitude in the standard atmosphere corresponding to a particular value of air density. It is pressure altitude corrected for nonstandard temperature.</p><p class="citation">FAA Remote Pilot Study Guide, ch. 3; Pilot&#x27;s Handbook of Aeronautical Knowledge, ch. 4</p></details><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="practice-q" data-answer="1"><fieldset><legend><strong>3. How does high density altitude affect aircraft performance?</strong></legend><ol class="choices"><li><label><input type="radio" name="qq3" value="0"> <span>Performance increases</span></label></li><li><label><input type="radio" name="qq3" value="1"> <span>Performance decreases</span></label></li><li><label><input type="radio" name="qq3" value="2"> <span>Performance is unchanged</span></label></li><li><label><input type="radio" name="qq3" value="3"> <span>Only battery life changes</span></label></li></ol></fieldset>
+<details><summary>Show answer</summary><p><b>Answer: B. Performance decreases</b></p><p>As air density decreases (higher density altitude), aircraft performance decreases. Propellers and wings produce less thrust and lift in thin air.</p><p class="citation">FAA Remote Pilot Study Guide, ch. 3</p></details><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="practice-q" data-answer="2"><fieldset><legend><strong>4. Which change lowers density altitude and improves performance?</strong></legend><ol class="choices"><li><label><input type="radio" name="qq4" value="0"> <span>A rise in temperature</span></label></li><li><label><input type="radio" name="qq4" value="1"> <span>A drop in atmospheric pressure</span></label></li><li><label><input type="radio" name="qq4" value="2"> <span>A decrease in temperature</span></label></li><li><label><input type="radio" name="qq4" value="3"> <span>An increase in humidity</span></label></li></ol></fieldset>
+<details><summary>Show answer</summary><p><b>Answer: C. A decrease in temperature</b></p><p>Lower elevations, high atmospheric pressure, low temperatures, and low humidity are more indicative of low density altitude.</p><p class="citation">FAA Remote Pilot Study Guide, ch. 3</p></details><p class="quiz-feedback" aria-live="polite"></p></div>
+<div class="practice-q" data-answer="0"><fieldset><legend><strong>5. Why is moist air less dense than dry air?</strong></legend><ol class="choices"><li><label><input type="radio" name="qq5" value="0"> <span>Water vapor is lighter than air</span></label></li><li><label><input type="radio" name="qq5" value="1"> <span>Water vapor is heavier than air</span></label></li><li><label><input type="radio" name="qq5" value="2"> <span>Moisture cools the air</span></label></li><li><label><input type="radio" name="qq5" value="3"> <span>Moisture increases air pressure</span></label></li></ol></fieldset>
+<details><summary>Show answer</summary><p><b>Answer: A. Water vapor is lighter than air</b></p><p>Water vapor is lighter than air, so moist air is lighter than dry air. As the water content of the air increases, the air becomes less dense, increasing density altitude and decreasing performance.</p><p class="citation">FAA Remote Pilot Study Guide, ch. 3</p></details><p class="quiz-feedback" aria-live="polite"></p></div><p class="quiz-score no-print" aria-live="polite"></p></section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Does humidity increase density altitude?</summary><p>Yes. Water vapor is lighter than air, so moist air is less dense, which increases density altitude and decreases performance.</p></details><details><summary>Is density altitude the same as pressure altitude?</summary><p>No. Density altitude is pressure altitude corrected for nonstandard temperature.</p></details></section>
+<nav class="more-pages" aria-label="All Part 107 study pages"><h2>All Part 107 study pages</h2><div class="more-grid"><div><h3>Practice</h3><ul><li><a href="./part-107-practice-test.html">Free Part 107 practice test with answers</a></li><li><a href="./part-107-airspace-practice-questions.html">Part 107 airspace practice questions</a></li><li><a href="./metar-taf-practice-questions.html">METAR and TAF practice questions</a></li></ul></div><div><h3>Airspace and charts</h3><ul><li><a href="./part-107-airspace.html">Part 107 airspace and sectional charts</a></li><li><a href="./how-to-read-a-sectional-chart.html">How to read a sectional chart for Part 107</a></li><li><a href="./sectional-chart-latitude-longitude.html">Latitude and longitude on a sectional chart</a></li></ul></div><div><h3>Weather</h3><ul><li><a href="./metar-taf-decoder-guide.html">METAR and TAF decoder guide</a></li><li><a href="./part-107-weather-minimums.html">Part 107 weather minimums</a></li><li aria-current="page">Density altitude for drone pilots</li></ul></div><div><h3>Rules and loading</h3><ul><li><a href="./part-107-study-guide.html">Part 107 study guide</a></li><li><a href="./part-107-night-operations.html">Part 107 night operations</a></li><li><a href="./part-107-load-factor.html">Load factor and small UAS loading</a></li><li><a href="./remote-id-rules.html">Remote ID rules for drone pilots</a></li><li><a href="./part-107-recurrent-training.html">Part 107 recurrent training</a></li></ul></div><div><h3>Tools and reference</h3><ul><li><a href="./">Part 107 Field Prep practice app</a></li><li><a href="./metar-decoder.html">METAR and TAF decoder tool</a></li><li><a href="./density-altitude-calculator.html">Density altitude calculator</a></li><li><a href="./part-107-printable-study-sheet.html">Printable Part 107 study sheet</a></li><li><a href="./sources.html">About and sources</a></li></ul></div></div></nav>
+</main>
+<footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the Federal Aviation Administration. <a href="./sources.html">About and sources</a></p></footer>
+<script src="./quiz.js" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(function () {});</script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f214527b45974b1ab347b07a97c5fcac", "send": {"to": "https://608fieldprep.com/cdn-cgi/rum?"}}' crossorigin="anonymous"></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

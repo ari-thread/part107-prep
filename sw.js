@@ -1,10 +1,7 @@
 /* Network-first caching keeps deployed content fresh and allows offline study. */
-const CACHE = "part107-v6";
+const CACHE = "part107-v7";
 const ASSETS = [
-  "./", "./index.html", "./styles.css", "./pt.css", "./config.js", "./questions.js", "./reference.js",
-  "./core.js", "./license.js", "./unlock.html", "./unlock.js", "./app.js", "./favicon.svg", "./manifest.webmanifest",
-  "./part-107-practice-test.html", "./part-107-study-guide.html", "./part-107-airspace.html",
-  "./metar-taf-decoder-guide.html", "./remote-id-rules.html", "./part-107-recurrent-training.html", "./sources.html"
+  "./", "./index.html", "./styles.css", "./pt.css", "./seo.css", "./config.js", "./questions.js", "./reference.js", "./core.js", "./license.js", "./unlock.html", "./unlock.js", "./app.js", "./favicon.svg", "./manifest.webmanifest", "./quiz.js", "./metar-decoder.js", "./density-altitude.js", "./404.html", "./part-107-practice-test.html", "./part-107-study-guide.html", "./part-107-airspace.html", "./part-107-airspace-practice-questions.html", "./how-to-read-a-sectional-chart.html", "./sectional-chart-latitude-longitude.html", "./metar-taf-decoder-guide.html", "./metar-taf-practice-questions.html", "./metar-decoder.html", "./part-107-weather-minimums.html", "./part-107-density-altitude.html", "./density-altitude-calculator.html", "./part-107-load-factor.html", "./part-107-night-operations.html", "./remote-id-rules.html", "./part-107-recurrent-training.html", "./part-107-printable-study-sheet.html", "./sources.html"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

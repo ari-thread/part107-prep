@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METAR and TAF Decoder: Free Tool for Drone Pilots | Part 107 Field Prep</title>
+<meta name="description" content="Free METAR and TAF decoder: paste an aviation weather report or forecast and see each group explained, with a note on Part 107 visibility and cloud clearance. Embeddable for instructors.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:title" content="METAR and TAF Decoder: Free Tool for Drone Pilots | Part 107 Field Prep">
+<meta property="og:description" content="Free METAR and TAF decoder: paste an aviation weather report or forecast and see each group explained, with a note on Part 107 visibility and cloud clearance. Embeddable for instructors.">
+<meta property="og:site_name" content="Part 107 Field Prep">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./pt.css">
+<link rel="stylesheet" href="./seo.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "METAR and TAF decoder",
+   "description": "Free METAR and TAF decoder: paste an aviation weather report or forecast and see each group explained, with a note on Part 107 visibility and cloud clearance. Embeddable for instructors.",
+   "mainEntityOfPage": "https://part107-prep-28h.pages.dev/metar-decoder",
+   "url": "https://part107-prep-28h.pages.dev/metar-decoder",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Part 107 Field Prep",
+    "url": "https://part107-prep-28h.pages.dev/"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Part 107 Field Prep",
+    "url": "https://part107-prep-28h.pages.dev/"
+   },
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "creator": {
+    "@type": "Person",
+    "name": "Ari",
+    "url": "https://part107-prep-28h.pages.dev/sources"
+   }
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://part107-prep-28h.pages.dev/metar-decoder"><meta property="og:url" content="https://part107-prep-28h.pages.dev/metar-decoder">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="./index.html"><span class="brand-mark">107</span><span>FIELD PREP</span></a><nav class="main-nav" aria-label="Part 107 pages"><a href="./part-107-practice-test.html">Practice test</a><a href="./part-107-study-guide.html">Study guide</a><a href="./part-107-airspace.html">Airspace</a><a href="./metar-taf-decoder-guide.html">METAR/TAF</a><a href="./index.html">Study app</a></nav></div></header>
+<main class="guide" id="main" tabindex="-1">
+<p class="kicker">Free tool</p>
+<h1>METAR and TAF decoder</h1>
+<p class="reviewed">By <a href="./sources.html">Ari</a> · Reviewed against FAA and eCFR sources on <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="lede">Paste a METAR or TAF and this free decoder explains each group in plain language: time, wind and gusts, visibility, weather, clouds and ceilings, temperature and dew point, and altimeter setting. For METARs it also compares visibility and ceiling with the Part 107 weather minimums.</p>
+
+<section><div class="tool">
+<label for="metar-input">Paste a METAR or TAF</label>
+<textarea id="metar-input" spellcheck="false" autocomplete="off" placeholder="METAR KXYZ 081553Z 31014G25KT 6SM -SN BR SCT020 BKN035 OVC060 M02/M06 A3005">METAR KXYZ 081553Z 31014G25KT 6SM -SN BR SCT020 BKN035 OVC060 M02/M06 A3005</textarea>
+<div class="samples" aria-label="Example reports"><button type="button" data-sample="METAR KXYZ 081553Z 31014G25KT 6SM -SN BR SCT020 BKN035 OVC060 M02/M06 A3005">METAR with gusts and snow</button><button type="button" data-sample="METAR KABC 121755Z 00000KT 1 1/2SM RA BR VV003 18/17 A2992">METAR with low visibility</button><button type="button" data-sample="TAF KXYZ 081730Z 0818/0918 24010KT P6SM SCT040 FM090200 27015G25KT 4SM -RA BR BKN025 TEMPO 0904/0908 2SM RA BR OVC012 FM091200 30010KT P6SM SCT030">TAF with FM and TEMPO</button><button type="button" id="metar-clear">Clear</button></div>
+<div class="decode-out" id="decode-out" aria-live="polite"></div>
+<noscript><p>The decoder needs JavaScript. The <a href="/metar-taf-decoder-guide">METAR and TAF decoder guide</a> explains every group with tables.</p></noscript>
+</div>
+<p class="reviewed">Decoding runs in your browser. Nothing you paste is sent to a server. Remarks (after RMK) are shown but not decoded, and unusual groups are marked as not recognized.</p></section>
+
+<section><h2>How to use the decoder</h2>
+<ol>
+<li>Copy a METAR or TAF from an official source such as <a href="https://aviationweather.gov/" rel="noopener noreferrer" target="_blank">aviationweather.gov</a>.</li>
+<li>Paste it into the box. Each group is listed with its meaning in the order it appears.</li>
+<li>For a METAR, the note above the table compares the reported visibility and ceiling with the Part 107 limits: at least 3 statute miles of flight visibility, and at least 500 ft below clouds (14 CFR 107.51(c) and (d)).</li>
+<li>For a TAF, change groups such as FM, TEMPO, BECMG, and PROB30 start a new section so you can see which conditions belong to which period.</li>
+</ol>
+<p>Learn the codes in the <a href="/metar-taf-decoder-guide">METAR and TAF decoder guide</a>, then test yourself with <a href="./metar-taf-practice-questions.html">METAR and TAF practice questions</a>.</p></section>
+
+<section><h2>For instructors: embed this decoder</h2>
+<p>Teachers and trainers may embed the decoder on their own pages for free. Copy this code:</p>
+<div class="tool embed-box"><label for="embed-code">Embed code</label><textarea id="embed-code" readonly>&lt;iframe src="https://part107-prep-28h.pages.dev/embed/metar-decoder" width="100%" height="640" style="border:1px solid #ccc;border-radius:4px" title="METAR and TAF decoder" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://part107-prep-28h.pages.dev/metar-decoder"&gt;METAR and TAF decoder&lt;/a&gt; by Part 107 Field Prep&lt;/p&gt;</textarea></div>
+<p>The embedded version shows only the decoder and a link back to this page. Please keep the link.</p></section>
+
+
+<nav class="more-pages" aria-label="All Part 107 study pages"><h2>All Part 107 study pages</h2><div class="more-grid"><div><h3>Practice</h3><ul><li><a href="./part-107-practice-test.html">Free Part 107 practice test with answers</a></li><li><a href="./part-107-airspace-practice-questions.html">Part 107 airspace practice questions</a></li><li><a href="./metar-taf-practice-questions.html">METAR and TAF practice questions</a></li></ul></div><div><h3>Airspace and charts</h3><ul><li><a href="./part-107-airspace.html">Part 107 airspace and sectional charts</a></li><li><a href="./how-to-read-a-sectional-chart.html">How to read a sectional chart for Part 107</a></li><li><a href="./sectional-chart-latitude-longitude.html">Latitude and longitude on a sectional chart</a></li></ul></div><div><h3>Weather</h3><ul><li><a href="./metar-taf-decoder-guide.html">METAR and TAF decoder guide</a></li><li><a href="./part-107-weather-minimums.html">Part 107 weather minimums</a></li><li><a href="./part-107-density-altitude.html">Density altitude for drone pilots</a></li></ul></div><div><h3>Rules and loading</h3><ul><li><a href="./part-107-study-guide.html">Part 107 study guide</a></li><li><a href="./part-107-night-operations.html">Part 107 night operations</a></li><li><a href="./part-107-load-factor.html">Load factor and small UAS loading</a></li><li><a href="./remote-id-rules.html">Remote ID rules for drone pilots</a></li><li><a href="./part-107-recurrent-training.html">Part 107 recurrent training</a></li></ul></div><div><h3>Tools and reference</h3><ul><li><a href="./">Part 107 Field Prep practice app</a></li><li aria-current="page">METAR and TAF decoder tool</li><li><a href="./density-altitude-calculator.html">Density altitude calculator</a></li><li><a href="./part-107-printable-study-sheet.html">Printable Part 107 study sheet</a></li><li><a href="./sources.html">About and sources</a></li></ul></div></div></nav>
+</main>
+<footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the Federal Aviation Administration. <a href="./sources.html">About and sources</a></p></footer>
+<script src="./metar-decoder.js" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js").catch(function () {});</script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f214527b45974b1ab347b07a97c5fcac", "send": {"to": "https://608fieldprep.com/cdn-cgi/rum?"}}' crossorigin="anonymous"></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

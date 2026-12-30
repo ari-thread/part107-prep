@@ -16,8 +16,13 @@ PREFIX = {"regulations": "REG", "overpeople": "OOP", "recurrent": "REC", "remote
 ORIGIN = json.loads((ROOT / "site.config.json").read_text())["siteOrigin"].rstrip("/")
 PAGES = ["index.html", "part-107-practice-test.html", "part-107-study-guide.html", "part-107-airspace.html",
          "metar-taf-decoder-guide.html", "remote-id-rules.html", "part-107-recurrent-training.html", "sources.html", "unlock.html"]
-SEO_SLUGS = ["", "part-107-practice-test", "part-107-study-guide", "part-107-airspace", "metar-taf-decoder-guide",
-             "remote-id-rules", "part-107-recurrent-training", "sources"]
+SEO_SLUGS = ["", "part-107-practice-test", "part-107-study-guide", "part-107-airspace", "part-107-airspace-practice-questions",
+             "how-to-read-a-sectional-chart", "sectional-chart-latitude-longitude", "metar-taf-decoder-guide",
+             "metar-taf-practice-questions", "metar-decoder", "part-107-weather-minimums", "part-107-density-altitude",
+             "density-altitude-calculator", "part-107-load-factor", "part-107-night-operations", "remote-id-rules",
+             "part-107-recurrent-training", "part-107-printable-study-sheet", "sources"]
+NEW_PAGES = [s + ".html" for s in SEO_SLUGS[1:]]
+PAGES = sorted(set(PAGES + NEW_PAGES + ["404.html"]))
 
 def node(code):
     p = subprocess.run(["node", "-e", code], cwd=ROOT, text=True, capture_output=True)
@@ -134,23 +139,37 @@ class PageTests(unittest.TestCase):
         for name in PAGES:
             self.assertNotIn("{{ORIGIN}}", (ROOT / name).read_text(), name)
 
-    def test_faq_jsonld_matches_visible_text(self):
-        found = 0
+    def test_no_faqpage_jsonld(self):
         for name in PAGES:
+            self.assertNotIn("FAQPage", (ROOT / name).read_text(), name)
+
+    def test_jsonld_parses(self):
+        for name in PAGES:
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)<\/script>', (ROOT / name).read_text(), re.S):
+                json.loads(block)
+
+    def test_internal_links_all_pages(self):
+        for f in list(ROOT.glob("*.html")) + list(ROOT.glob("embed/*.html")):
+            s = f.read_text()
+            for ref in re.findall(r'(?:src|href)="(\./[^"#?]*)', s):
+                target = ROOT / ref[2:]
+                if ref == "./" or ref.endswith("/"):
+                    target = ROOT / "index.html"
+                self.assertTrue(target.exists(), f"{f.name}: {ref}")
+            for ref in re.findall(r'(?:src|href)="(\.\./[^"#?]*)', s):
+                self.assertTrue((f.parent / ref).exists(), f"{f.name}: {ref}")
+
+    def test_new_page_questions_are_free_or_original(self):
+        bank = {q["id"]: q for q in node("console.log(JSON.stringify(require('./questions.js')))")}
+        pro_texts = {q["question"] for q in bank.values() if not q["free"]}
+        for name in NEW_PAGES:
             s = (ROOT / name).read_text()
-            vis = visible_text(ROOT / name)
-            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
-                data = json.loads(block)
-                for n in data.get("@graph", [data]):
-                    if n.get("@type") != "FAQPage":
-                        continue
-                    for item in n["mainEntity"]:
-                        found += 1
-                        q = re.sub(r"\s+", " ", item["name"])
-                        a = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", "", item["acceptedAnswer"]["text"])))
-                        self.assertIn(q, vis, f"{name}: {q}")
-                        self.assertIn(a, vis, f"{name}: {a[:60]}")
-        self.assertGreaterEqual(found, 15)
+            for qid in re.findall(r"free practice set \(([A-Z]+-\d+)\)", s):
+                self.assertTrue(bank[qid]["free"], f"{name}: {qid} is Pro-only")
+            for question in re.findall(r"<legend><strong>\d+\. (.*?)</strong></legend>", s):
+                self.assertNotIn(html.unescape(question), pro_texts, f"{name}: Pro question published")
+            for answer, letter in re.findall(r'data-answer="(\d)".*?<b>Answer: ([A-D])\.', s, re.S):
+                self.assertEqual("ABCD"[int(answer)], letter, name)
 
     def test_sitemap_robots_llms(self):
         locs = [e.text for e in ET.parse(ROOT / "sitemap.xml").getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]

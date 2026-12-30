@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METAR and TAF Decoder | Part 107 Field Prep</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../seo.css">
+<link rel="canonical" href="https://part107-prep-28h.pages.dev/metar-decoder">
+</head>
+<body class="embed">
+<main>
+<h1 style="font-size:1.2rem">METAR and TAF decoder</h1>
+<div class="tool">
+<label for="metar-input">Paste a METAR or TAF</label>
+<textarea id="metar-input" spellcheck="false" autocomplete="off" placeholder="METAR KXYZ 081553Z 31014G25KT 6SM -SN BR SCT020 BKN035 OVC060 M02/M06 A3005">METAR KXYZ 081553Z 31014G25KT 6SM -SN BR SCT020 BKN035 OVC060 M02/M06 A3005</textarea>
+<div class="samples" aria-label="Example reports"><button type="button" data-sample="METAR KXYZ 081553Z 31014G25KT 6SM -SN BR SCT020 BKN035 OVC060 M02/M06 A3005">METAR with gusts and snow</button><button type="button" data-sample="METAR KABC 121755Z 00000KT 1 1/2SM RA BR VV003 18/17 A2992">METAR with low visibility</button><button type="button" data-sample="TAF KXYZ 081730Z 0818/0918 24010KT P6SM SCT040 FM090200 27015G25KT 4SM -RA BR BKN025 TEMPO 0904/0908 2SM RA BR OVC012 FM091200 30010KT P6SM SCT030">TAF with FM and TEMPO</button><button type="button" id="metar-clear">Clear</button></div>
+<div class="decode-out" id="decode-out" aria-live="polite"></div>
+<noscript><p>The decoder needs JavaScript. The <a href="/metar-taf-decoder-guide">METAR and TAF decoder guide</a> explains every group with tables.</p></noscript>
+</div>
+<p class="embed-credit"><a href="https://part107-prep-28h.pages.dev/metar-decoder" target="_blank" rel="noopener">METAR and TAF decoder</a> by Part 107 Field Prep · <a href="https://part107-prep-28h.pages.dev/metar-taf-decoder-guide" target="_blank" rel="noopener">Decoding guide</a></p>
+</main>
+<script src="../metar-decoder.js" defer></script>
+</body>
+</html>
