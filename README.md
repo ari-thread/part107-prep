@@ -11,7 +11,7 @@ Not affiliated with or endorsed by the FAA. All practice questions are original.
 - `core.js`, `license.js`, `styles.css`: shared study-app engine.
 - Study pages: `part-107-practice-test`, `part-107-study-guide`, `part-107-airspace`, `metar-taf-decoder-guide`, `remote-id-rules`, `part-107-recurrent-training`, `sources`.
 - `site.config.json`: the single site origin used for canonical URLs, the sitemap, robots.txt, and llms.txt. After changing it (for example, when a custom domain is added), run `python3 set_site_url.py`.
-- `unlock.html`, `unlock.js`: unlocks Pro after Stripe checkout and restores a purchase from its checkout session code.
+- `unlock.html`, `unlock.js`: verifies Stripe purchases through `https://license.608fieldprep.com` and restores a purchase using the checkout email and card digits or checkout code.
 
 ## Free and Pro
 
