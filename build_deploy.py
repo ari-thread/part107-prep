@@ -1,0 +1,13 @@
+"""Copy only the public web files into deploy/ so tests, tools and notes are never uploaded."""
+import pathlib, shutil, subprocess
+
+root = pathlib.Path(__file__).resolve().parent
+out = root / "deploy"
+shutil.rmtree(out, ignore_errors=True)
+out.mkdir()
+public = {".html", ".js", ".css", ".svg", ".webmanifest", ".xml", ".txt"}
+tracked = subprocess.check_output(["git", "ls-files"], cwd=root, text=True).splitlines()
+names = [n for n in tracked if "/" not in n and pathlib.Path(n).suffix in public]
+for n in names:
+    shutil.copy2(root / n, out / n)
+print(f"{len(names)} files in deploy/")

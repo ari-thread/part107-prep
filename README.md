@@ -22,6 +22,6 @@ Pro (one-time purchase): all 200 questions, unlimited timed practice exams, and 
 
 ```
 python3 test_part107.py
-export WRANGLER_CACHE_DIR=/home/box/.cache/wrangler
-wrangler pages deploy . --project-name part107-prep --branch main
+python3 build_deploy.py
+wrangler pages deploy deploy --project-name part107-prep --branch main
 ```
