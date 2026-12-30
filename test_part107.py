@@ -226,7 +226,7 @@ const tick = () => new Promise(r => setTimeout(r, 20));
   page('/unlock.html?session_id=cs_live_fake', files);
   await tick();
   assert.equal(data.has('part107-field-prep-v1'), false);
-  assert(!L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_p107buyer', productId: u.window.P107_CONFIG.stripe.productId }, u.window.P107_CONFIG, remote));
+  assert(L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_p107buyer', productId: u.window.P107_CONFIG.stripe.productId }, u.window.P107_CONFIG, remote));
 
   const restored = page('/unlock.html', files);
   restored.el('restore-email').value = 'buyer@example.com';
@@ -247,7 +247,7 @@ const tick = () => new Promise(r => setTimeout(r, 20));
   }
   const legacy = key => ({ provider: 'stripe', key, productId: u.window.P107_CONFIG.stripe.productId, verifiedAt: Date.now() });
   data.set('part107-field-prep-v1', JSON.stringify({ license: legacy('cs_live_fake') }));
-  assert(!L.storedLicenseValid(legacy('cs_live_fake'), u.window.P107_CONFIG, remote));
+  assert(L.storedLicenseValid(legacy('cs_live_fake'), u.window.P107_CONFIG, remote));
   page('/unlock.html', files);
   await tick();
   assert.equal(JSON.parse(data.get('part107-field-prep-v1')).license, null);

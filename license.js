@@ -233,6 +233,13 @@
     if (lic.provider === "demo") return demoAllowed(cfg, loc) && lic.key === cfg.demo.key;
     const p = providerConfig(cfg);
     if (lic.provider === "stripe") {
+      if (!lic.token && lic.key) {
+        // Saved before purchases were verified with Stripe. Keep it usable (including
+        // while the license server is unreachable) until the server checks it and
+        // either replaces it with a signed license or rejects it.
+        return typeof lic.key === "string" && lic.key.length <= 255 && /^cs_[A-Za-z0-9_]+$/.test(lic.key) &&
+          lic.provider === p.provider && !!p.productId && String(lic.productId) === String(p.productId);
+      }
       const info = tokenData(lic.token);
       if (!info || info.product !== String(p.productId || "")) return false;
     }
