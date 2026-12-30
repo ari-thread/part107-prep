@@ -1,6 +1,5 @@
 /* Network-first caching keeps deployed content fresh and allows offline study. */
-const CACHE = "part107-v5";
-/* verified-license: bump cache at activation */
+const CACHE = "part107-v6";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./pt.css", "./config.js", "./questions.js", "./reference.js",
   "./core.js", "./license.js", "./unlock.html", "./unlock.js", "./app.js", "./favicon.svg", "./manifest.webmanifest",
