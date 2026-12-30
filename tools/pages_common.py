@@ -71,6 +71,9 @@ def page(slug, title, desc, kicker, h1, lede, body, faqs=()):
 {MORE}
 </main>
 <footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the Federal Aviation Administration.</p></footer>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "f214527b45974b1ab347b07a97c5fcac", "send": {{"to": "https://608fieldprep.com/cdn-cgi/rum?"}}}}' crossorigin="anonymous"></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
